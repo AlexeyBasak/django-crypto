@@ -1,0 +1,9 @@
+<div class="form-group">
+                <label for="crypto_system">Криптосистема:</label>
+                <select name="system_id" required>
+                    <option value="">-- Выберите --</option>
+                    {% for cs in systems %}
+                        <option value="{{ cs.id }}">{{ cs.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>

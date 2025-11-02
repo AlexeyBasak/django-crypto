@@ -1,0 +1,60 @@
+{% extends "main/base.html" %}
+
+{% block title %}Результат операции - CryptoApp{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="result-container">
+        {% if success %}
+        <div class="success-message">
+            <h3>✅ Операция выполнена успешно!</h3>
+
+            {% if mode == 'file' %}
+            <p>Файл сохранен как: <strong>{{ output_filename }}</strong></p>
+            <div class="result-actions">
+                <a href="{% url 'download_file' filename=output_filename %}" class="btn-download">Скачать результат</a>
+                <a href="{% url 'file_mode' %}" class="btn-secondary">Новая операция с файлами</a>
+            </div>
+            {% else %}
+            <div class="text-result">
+                <h4>Результат:</h4>
+                <div class="result-text">{{ result_text }}</div>
+            </div>
+            <div class="result-actions">
+                <button onclick="copyToClipboard()" class="btn-download">Копировать результат</button>
+                <a href="{% url 'text_mode' %}" class="btn-secondary">Новая операция с текстом</a>
+            </div>
+            {% endif %}
+        </div>
+        {% else %}
+        <div class="error-message">
+            <h3>❌ Ошибка выполнения операции</h3>
+            <p><strong>Причина:</strong> {{ error_message }}</p>
+
+            <div class="result-actions">
+                {% if mode == 'file' %}
+                <a href="{% url 'file_mode' %}" class="btn-secondary">Попробовать снова</a>
+                {% else %}
+                <a href="{% url 'text_mode' %}" class="btn-secondary">Попробовать снова</a>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+{% if success and mode == 'text' %}
+<script>
+function copyToClipboard() {
+    const resultText = `{{ result_text }}`;
+    navigator.clipboard.writeText(resultText).then(function() {
+        const button = event.target;
+        button.textContent = 'Скопировано!';
+        setTimeout(() => {
+            button.textContent = 'Копировать результат';
+        }, 2000);
+    });
+}
+</script>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends "main/base.html" %}
+
+{% block title %}Детали операции - CryptoApp{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="mode-header">
+        <a href="{% url 'index' %}" class="back-link">← Назад в главное меню</a>
+        <h2>Детали операции #{{ operation_id }}</h2>
+        <p class="page-subtitle">Просмотр входных и выходных данных операции</p>
+    </div>
+
+    <div class="operation-details">
+        <div class="detail-section">
+            <h3>📋 Основная информация</h3>
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <strong>Криптосистема:</strong>
+                    <span class="system-badge">{{ cryptosystem }}</span>
+                </div>
+                
+                <div class="detail-item">
+                    <strong>Описание системы:</strong>
+                    <span class="description-text">{{ description }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="comparison-section">
+            <div class="data-column input-column">
+                <div class="column-header">
+                    <h3>📥 Входные данные</h3>
+                    <div class="text-stats">
+                        <span>{{ input_data|length }} символов</span>
+                    </div>
+                </div>
+                <div class="data-content">
+                    <pre class="data-text">{{ input_data }}</pre>
+                </div>
+                <div class="data-actions">
+                    <button onclick="copyToClipboard('{{ input_data }}')" class="btn-copy">
+                        📋 Копировать входные данные
+                    </button>
+                </div>
+            </div>
+
+            <div class="data-column output-column">
+                <div class="column-header">
+                    <h3>📤 Выходные данные</h3>
+                    <div class="text-stats">
+                        <span>{{ output_data|length }} символов</span>
+                    </div>
+                </div>
+                <div class="data-content">
+                    <pre class="data-text">{{ output_data }}</pre>
+                </div>
+                <div class="data-actions">
+                    <button onclick="copyToClipboard('{{ output_data }}')" class="btn-copy">
+                        📋 Копировать результат
+                    </button>
+                    <button onclick="downloadText('{{ output_data }}', 'operation_result.txt')" class="btn-download">
+                        💾 Скачать результат
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

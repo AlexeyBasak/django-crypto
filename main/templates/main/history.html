@@ -1,0 +1,59 @@
+{% extends "main/base.html" %}
+
+{% block title %}История операций - CryptoApp{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="mode-header">
+        <a href="{% url 'index' %}" class="back-link">← Назад в главное меню</a>
+        <h2>История операций</h2>
+        <p class="page-description">Последние операции шифрования и дешифрования</p>
+    </div>
+
+    <div class="history-container">
+        {% if operations %}
+        <div class="history-table-container">
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Криптосистема</th>
+                        <th>Дата и время</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for operation in operations %}
+                    <tr>
+                        <td class="operation-id">#{{ operation.id }}</td>
+                        <td class="crypto-system">
+                            <span class="system-badge">
+                                {{ operation.cryptosystem.name }}
+                            </span>
+                        </td>
+                        <td class="operation-date">
+                            {{ operation.executed_at|date:"d.m.Y H:i" }}
+                        </td>
+                        <td class="operation-actions">
+                            <a href="{% url 'history_field' operation.id %}" class="btn-view">👁️ Просмотр</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" style="text-align: center; color: #888;">
+                            Нет операций
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">📊</div>
+            <h3>История операций пуста</h3>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

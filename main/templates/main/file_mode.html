@@ -1,0 +1,91 @@
+{% extends "main/base.html" %}
+
+{% block title %}Режим файлов - CryptoApp{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="mode-header">
+        <a href="{% url 'index' %}" class="back-link">← Назад к выбору режима</a>
+        <h2>Режим работы с файлами</h2>
+    </div>
+    
+    <form method="post" enctype="multipart/form-data" class="crypto-form">
+        {% csrf_token %}
+        <input type="hidden" name="mode" value="file">
+
+        <div class="form-section">
+            <h3>Основные параметры</h3>
+
+            <div class="form-group">
+                <label for="crypto_system">Криптосистема:</label>
+                <select id="crypto_system" name="crypto_system" class="form-select" required>
+                    <option value="">-- Выберите систему --</option>
+                    <option value="shift">Шифр сдвига</option>
+                    <option value="affine">Афинный шифр</option>
+                    <option value="substitution">Шифр простой замены</option>
+                    <option value="hill" >Шифр Хилла</option>
+                    <option value="permutation">Шифр перестановки</option>
+                    <option value="vigenere">Шифр Виженера</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Тип операции:</label>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="operation" value="ENC" required
+                               {% if request.POST.operation == 'ENC' %}checked{% endif %}> Шифрование
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="operation" value="DEC" required
+                               {% if request.POST.operation == 'DEC' %}checked{% endif %}> Дешифрование
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3>Файлы для загрузки</h3>
+
+            <div class="file-upload-group">
+                <div class="form-group">
+                    <label for="alphabet_file" class="file-label">
+                        <span class="file-icon">📄</span>
+                        Файл с алфавитом (alphabet.txt)
+                    </label>
+                    <input type="file" id="alphabet_file" name="alphabet_file" accept=".txt" class="form-file">
+                    <small class="file-help">Если не указан, будет использован алфавит по умолчанию: русские буквы А-Я и пробел</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="input_file" class="file-label">
+                        <span class="file-icon">📄</span>
+                        Файл с текстом (in.txt) *
+                    </label>
+                    <input type="file" id="input_file" name="input_file" accept=".txt" required class="form-file">
+                </div>
+
+                <div class="form-group">
+                    <label for="key_file" class="file-label">
+                        <span class="file-icon">🔑</span>
+                        Файл с ключом (key.txt) *
+                    </label>
+                    <input type="file" id="key_file" name="key_file" accept=".txt" required class="form-file">
+                </div>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn-primary">Выполнить операцию</button>
+            <a href="{% url 'index' %}" class="btn-secondary">Отмена</a>
+        </div>
+    </form>
+
+    {% if error %}
+    <div class="error-message">
+        <h3>Ошибка:</h3>
+        <p>{{ error }}</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "main/base.html" %}
+
+{% block title %}Главная - CryptoApp{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="mode-selection">
+        <h2>Выберите режим работы</h2>
+        <p>Выберите удобный способ работы с криптосистемами</p>
+
+        <div class="mode-cards">
+            <!-- Режим файлов -->
+            <a href="{% url 'file_mode' %}" class="mode-card-link">
+                <div class="mode-card">
+                    <div class="mode-icon">📁</div>
+                    <h3>Работа с файлами</h3>
+                    <p>Загрузите файлы с алфавитом, текстом и ключом</p>
+                    <ul>
+                        <li>alphabet.txt - алфавит (опционально)</li>
+                        <li>in.txt - входной текст</li>
+                        <li>key.txt - ключ шифрования</li>
+                    </ul>
+                    <div class="btn-primary mode-select-btn">Выбрать</div>
+                </div>
+            </a>
+
+            <!-- Режим текста -->
+            <a href="{% url 'text_mode' %}" class="mode-card-link">
+                <div class="mode-card">
+                    <div class="mode-icon">📝</div>
+                    <h3>Работа с текстом</h3>
+                    <p>Введите текст и ключ напрямую в форму</p>
+                    <ul>
+                        <li>Ввод алфавита (опционально)</li>
+                        <li>Прямой ввод текста</li>
+                        <li>Ввод ключа в соответствующем формате</li>
+                    </ul>
+                    <div class="btn-primary mode-select-btn">Выбрать</div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

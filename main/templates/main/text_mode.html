@@ -1,0 +1,101 @@
+{% extends "main/base.html" %}
+
+{% block title %}Режим текста - CryptoApp{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="mode-header">
+        <a href="{% url 'index' %}" class="back-link">← Назад к выбору режима</a>
+        <h2>Режим работы с текстом</h2>
+    </div>
+
+    <form method="post" class="crypto-form">
+        {% csrf_token %}
+        <input type="hidden" name="mode" value="text">
+
+        <div class="form-section">
+            <h3>Основные параметры</h3>
+            <div class="form-group">
+                <label for="crypto_system">Криптосистема:</label>
+                <select id="system_id" name='crypto_system' class='form-select' required onchange="updateKeyFormat()">
+                    <option value="">-- Выберите --</option>
+                    {% for cs in systems %}
+                        <option value="{{ cs.id }}">{{ cs.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Тип операции:</label>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="operation" value="ENC" required> Шифрование
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="operation" value="DEC" required> Дешифрование
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3>Ввод данных</h3>
+
+            <!-- Django форма -->
+            <div class="form-group">
+                <label for="{{ form.alphabet.id_for_label }}">Алфавит (опционально):</label>
+                {{ form.alphabet }}
+                {% if form.alphabet.help_text %}
+                    <small>{{ form.alphabet.help_text }}</small>
+                {% endif %}
+                {% if form.alphabet.errors %}
+                    <div class="error-text">{{ form.alphabet.errors }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.input.id_for_label }}">Текст для обработки *:</label>
+                {{ form.input }}
+                {% if form.input.help_text %}
+                <small>{{ form.input.help_text }}</small>
+                {% endif %}
+                {% if form.input.errors %}
+                <div class="error-text">{{ form.input.errors }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.key.id_for_label }}" id="key_label">Ключ *:</label>
+                {{ form.key }}
+                {% if form.key.help_text %}
+                <small id="key_format">{{ form.key.help_text }}</small>
+                {% endif %}
+                {% if form.key.errors %}
+                <div class="error-text">{{ form.key.errors }}</div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn-primary">Выполнить операцию</button>
+            <a href="{% url 'index' %}" class="btn-secondary">Отмена</a>
+        </div>
+    </form>
+
+    {% if error %}
+    <div class="error-message">
+        <h3>Ошибка:</h3>
+        <p>{{ error }}</p>
+    </div>
+    {% endif %}
+</div>
+
+<div id="key-formats" style="display: none;">
+    <div id="format-shift">Целое число (например: 3)</div>
+    <div id="format-affine">Два целых числа через пробел (например: 5 8)</div>
+    <div id="format-substitution">Строка подстановки (например: ЯЮЭЬЫЪЩШЧЦХФУТСРПОНМЛКЙИЗЖЁЕДГВБА)</div>
+    <div id="format-hill">Квадратная матрица (например: 2 3\n5 7 для матрицы 2x2)</div>
+    <div id="format-permutation">Ключ перестановки (например: 3 1 4 2)</div>
+    <div id="format-vigenere">Ключевое слово (например: КЛЮЧ)</div>
+</div>
+{% endblock %}
